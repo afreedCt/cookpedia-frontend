@@ -1,0 +1,33 @@
+<div class="row w-100 mb-2">
+  <div class="col-md-2">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-md-10 p-5 container">
+    <h1 class="fw-bold">All user List</h1>
+    <table class="table ">
+      <thead>
+        <tr>
+          <th scope="col">SI.No</th>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(allUsers.length>0){
+            @for(user of allUsers;track $index){
+                 <tr>
+          <th scope="row">{{$index+1}}</th>
+          <td><img width="60" height="60" class="rounded-circle" src="{{user.profile?user.profile:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSppkoKsaYMuIoNLDH7O8ePOacLPG1mKXtEng&s'}}" alt=""></td>
+          <td>{{user.name}}</td>
+          <td>{{user.email}}</td>
+        </tr>
+            }
+        }@else {
+            <tr ><h4 class="fw-bold text-center text-danger ">No Users Found</h4></tr>
+        }
+       
+      </tbody>
+    </table>
+  </div>
+</div>

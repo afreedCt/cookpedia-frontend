@@ -1,0 +1,117 @@
+<app-header></app-header>
+<div class="container">
+  <div class="row my-4">
+    <div class="col-md-6 shadow-lg p-5">
+      @if(loading){
+      <div
+        class="d-flex align-items-center mt-5 justify-content-center align-items-center"
+      >
+        <div class="spinner-border text-success mt-5" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+      } @else {
+      <a href="" class=""> Back To All Recipe Page </a>
+      <div class="d-flex justify-content-center align-items-center mt-5">
+        <img
+          src="{{ recipe.image }}"
+          alt="recipe image"
+          width=""
+          height="auto"
+          class="rounded-5 overflow-hidden"
+        />
+      </div>
+      <div class="d-flex justify-content-between my-3 me-3">
+        <button (click)="downloadRecipe()" class="btn btn-success">Download The Recipe</button>
+        <button (click)="addSaveToRecipe(recipe.name,recipe.image)" class="btn btn-primary">Save The Recipe</button>
+      </div>
+      }
+    </div>
+
+    <div class="col-md-6 shadow p-5">
+      @if(loading){
+      <div
+        class="d-flex align-items-center mt-5 justify-content-center align-items-center"
+      >
+        <div class="spinner-border text-success mt-5" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+      } @else {
+      <h1>{{ recipe.name }}</h1>
+      <div class="d-flex justify-content-between align-items-center mt-">
+        <p class="fw-bold">Cusine : {{ recipe.cuisine }}</p>
+        <p class="fw-bold">Servings : {{ recipe.servings }}</p>
+        <p class="fw-bold">Mode of cooking : {{ recipe.difficulty }}</p>
+      </div>
+
+      <div class="row justify-content-center align-items-center">
+        <div class="text-center col-lg-4 col-md-6 col-sm-12">
+          <i class="fa-solid fa-clock-rotate-left fs-1"></i>
+          <h4>Prepartion Time</h4>
+          <p>
+            <span class="text-success fw-bold">{{
+              recipe.prepTimeMinutes
+            }}</span>
+            Minutes
+          </p>
+        </div>
+        <div class="text-center col-lg-4 col-md-6 col-sm-12">
+          <i class="fa-solid fa-clock-rotate-left fs-1"></i>
+          <h4>Cooking Time</h4>
+          <p>
+            <span class="text-success fw-bold">{{
+              recipe.cookTimeMinutes
+            }}</span>
+            Minutes
+          </p>
+        </div>
+        <div class="text-center col-lg-4 col-md-6 col-sm-12">
+          <i class="fa-solid fa-utensils fs-1"></i>
+          <h4>Calorie Per Servings</h4>
+          <p>
+            <span class="text-success fw-bold">{{
+              recipe.caloriesPerServing
+            }}</span>
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="fw-bold">Incredeients Needed</h3>
+        <ol>
+          @for(inc of recipe.ingredients;track $index){
+          <li>{{ inc }}</li>
+          }
+        </ol>
+      </div>
+      <div>
+        <h3 class="fw-bold">Cooking Instructions</h3>
+        <ol>
+          @for(instruction of recipe.instructions;track $index){
+          <li>{{ instruction }}</li>
+          }
+        </ol>
+      </div>
+      }
+    </div>
+  </div>
+  <div>
+    <h2>Related Recipes</h2>
+    <div class="d-flex flex-wrap gap-3">
+      @if(allRelatedRecipes.length>0){
+        @for(relatedRecipe of allRelatedRecipes;track $index){
+          <div class="card rounded-3 shadow-lg" style="width: 15rem">
+            <img src="{{relatedRecipe.image}}" class="card-img-top" alt="..." />
+            <div class="card-body">
+              <h5 class="card-title text-center">{{relatedRecipe.name}}</h5>    
+            </div>
+          </div>
+        }
+      }
+      @else {
+        <span>No Related recipes found</span>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-center my-4">
+  <div class="">
+    <h1 class="fw-bold text-center mt-3">Login</h1>
+    <p class="text-center fw-bold">
+      More Than 100 plus Recipies from around the world
+    </p>
+    <div class="shadow-lg p-4 rounded-4">
+      <h1 class="text-center fw-bold">
+        <img
+          src="https://cdn-icons-png.flaticon.com/256/450/450166.png"
+          alt="chef pic"
+          width="60px"
+          height="60px"
+        />Cookpedia
+      </h1>
+      <form (ngSubmit)="handleLogin()" [formGroup]="loginForm" action="" class="d-flex flex-column gap-3 align-items-center mt-3 p-3">
+        <input formControlName="email" type="email" placeholder="E Mail" class="p-2 form-item rounded-3">
+        @if(loginForm.get('email')?.errors && loginForm.get('email')?.touched){
+          <span class="text-danger fw-bold">*Invalid Email</span>
+        }
+        <input formControlName="password" type="password" placeholder="password" class="p-2 form-item rounded-3">
+        @if(loginForm.get('password')?.errors && loginForm.get('password')?.touched){
+          <span class="text-danger fw-bold">*Invalid password</span>
+        }
+        <button class="btn btn-success w-75 fw-bold">Login</button>
+      </form>
+    </div>
+  </div>
+</div>

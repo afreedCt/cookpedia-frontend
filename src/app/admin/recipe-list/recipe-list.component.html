@@ -1,0 +1,52 @@
+<div class="row w-100 mb-2" >
+  <div class="col-md-2 " style="">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-md-10" style="">
+    <div class="p-5">
+      <h1 class="fw-bold">All Recipe List</h1>
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-primary">Add New Recipe</button>
+        <input
+          type="search"
+          class="p-2 border-none rounded-3"
+          placeholder="Search by recipe name"
+          [(ngModel)]="searchRecipe"
+        />
+      </div>
+    </div>
+
+    <!-- table -->
+    <div class="px-5 pb-5">
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col fw-bold">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Image</th>
+            <th scope="col">Cuisine</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+
+            @for(recipe of recipeList | search : searchRecipe;track $index){
+                <tr class="p-2">
+                  <th scope="row">{{$index+1}}</th>
+                  <td>{{recipe.name}}</td>
+                  <td><img src="{{recipe.image}}" width="50" height="50" class="rounded-circle" alt="recipe"></td>
+                  <td>{{recipe.cuisine}}</td>
+                  <td><div class="d-flex gap-2">
+                    <button class="btn btn-danger"><i class="fa-solid fa-trash "></i></button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-pencil "></i></button>
+                  </div></td>
+                </tr>
+            }
+            @if((recipeList | search:searchRecipe).length==0){
+                <tr class="text-danger fw-bold my-2">Recipe Not Found</tr>
+            }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

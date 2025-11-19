@@ -1,0 +1,42 @@
+<div class="conatiner ">
+  <div class=" d-flex justify-content-center">
+    <div class="d-flex flex-column align-items-center w-50 my-3 p-4 shadow-lg rounded-4">
+        <label for="img">
+            <img
+              src="{{profileImage}}"
+              width="200"
+              height="200"
+              class="rounded-4 my-2"
+              style="cursor: pointer;"
+              alt="upload"
+            />
+        </label>
+        <input (change)="getFile($event)" id="img" hidden type="file" accept="image/*">
+
+        <button (click)="updateUser()" class="btn btn-success fw-bold">update Profile</button>
+
+    </div>
+  </div>
+
+  <div>
+    <h3>Download List</h3>
+    <div class="d-flex flex-wrap gap-2">
+      @if(userDownloadList.length>0){ @for(data of userDownloadList;track
+      $index){
+      <div class="card" style="width: 15rem">
+        <div class="card-body">
+          <img
+            src="{{ data.recipeImage }}"
+            class="card-img-top px-2 rounded-4 mt-1"
+            width="100"
+            height="200"
+            alt=""
+          />
+          <h5 class="fw-bold mt-2 text-center">{{ data.recipeName }}</h5>
+        </div>
+      </div>
+
+      } }@else { }
+    </div>
+  </div>
+</div>

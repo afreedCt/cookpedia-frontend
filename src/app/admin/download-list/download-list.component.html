@@ -1,0 +1,36 @@
+
+<div class="row w-100 mb-2">
+    <div class="col-md-2">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-md-10 p-5">
+       <h1 class="fw-bold my-2 p-2">All Download List</h1>
+    <table class="table " style="overflow: auto;">
+      <thead>
+        <tr>
+          <th scope="col">SI.No</th>
+          <th scope="col">Image</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(allDownloads.length>0){
+            @for(recipe of allDownloads;track $index){
+                 <tr>
+          <th scope="row">{{$index+1}}</th>
+          <td><img width="60" height="60" class="rounded-circle" src="{{recipe.recipeImage}}" alt=""></td>
+          <td>{{recipe.recipeName}}</td>
+          <td>{{recipe.recipeCuisine}}</td>
+          <td>{{recipe.count}}</td>
+        </tr>
+            }
+        }@else {
+            <tr ><h4 class="fw-bold text-center text-danger ">No Downloads Found</h4></tr>
+        }
+       
+      </tbody>
+    </table>
+    </div>
+</div>

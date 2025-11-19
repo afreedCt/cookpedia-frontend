@@ -1,0 +1,175 @@
+<div class="row w-100 mb-2">
+  <div class="col-md-2">
+    <app-sidebar></app-sidebar>
+  </div>
+  <div class="col-md-10">
+    <div class="p-5">
+      <h1 class="text-center fw-bold mb-3">Add Recipe Details</h1>
+      <div class="shadow-lg p-4">
+        <form action="" class="-3">
+          <div class="row w-100 gap-2 justify-content-center p-3">
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Recipe name"
+              [(ngModel)]="recipeDetails.name"
+              name="name"
+            />
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Recipe Cooking time in Minutes"
+              [(ngModel)]="recipeDetails.cookTimeMinutes"
+              name="cooktime"
+            />
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Recipe Preparation time in Minutes"
+              [(ngModel)]="recipeDetails.prepTimeMinutes"
+              name="prepTime"
+            />
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Recipe servings (ex : 4)"
+              [(ngModel)]="recipeDetails.servings"
+              name="servings"
+            />
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Image url"
+              [(ngModel)]="recipeDetails.image"
+              name="image"
+            />
+            <input
+              class="col-md-5 p-2 input"
+              type="text"
+              placeholder="Recipe Calories Per Servings"
+              [(ngModel)]="recipeDetails.caloriesPerServing"
+              name="calories"
+            />
+            <div class="col-md-5">
+              <p class="fw-bold">Choose Cuisine Type</p>
+              <select
+                [(ngModel)]="recipeDetails.cuisine"
+                name="cuisine"
+                id=""
+                class="w-100 p-2"
+              >
+                @for(cuisine of cuisineArray;track $index){
+                <option value="{{ cuisine }}">{{ cuisine }}</option>
+                }
+              </select>
+            </div>
+            <div class="col-md-5">
+              <p class="fw-bold">Choose Mode of Cooking</p>
+              <select
+                [(ngModel)]="recipeDetails.difficulty"
+                name="difficulty"
+                id=""
+                class="w-100 p-2"
+              >
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="difficult">Difficult</option>
+              </select>
+            </div>
+
+            <div class="col-md-5">
+              <div class="d-flex gap-2 my-2">
+                <input
+                  class="input w-100 p-2"
+                  type="text"
+                  placeholder="Add Recipe indrediants"
+                  #ingre
+                  name="ingredients"
+                />
+                <button (click)="addIngredient(ingre)" class="btn btn-primary">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+              <div class="bg-">
+                <div class="d-flex bg-pink flex-wrap gap-2 align-items-center">
+                  @for(ingredient of ingredientsArray;track $index){
+                  <span class="shadow-lg p-2 rounded-3"
+                    >{{ ingredient }}
+                    <button
+                      (click)="deleteIgredient($index)"
+                      class="btn btn-danger ms-2"
+                    >
+                      <i class="fa-solid fa-trash"></i></button
+                  ></span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-5">
+              <div class="d-flex gap-2 my-2">
+                <input
+                  class="input w-100 p-2"
+                  type="text"
+                  placeholder="Add Recipe instructions"
+                  name="instructions"
+                  #instru
+                />
+                <button
+                  (click)="addInstruction(instru)"
+                  class="btn btn-primary"
+                >
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+              <div class="bg-">
+                <div class="d-flex bg-pink flex-wrap gap-2 align-items-center">
+                  @for(instruction of instructionsArray;track $index){
+                  <span class="shadow-lg p-2 rounded-3"
+                    >{{ instruction }}
+                    <button
+                      (click)="deleteInstruction($index)"
+                      class="btn btn-danger ms-2"
+                    >
+                      <i class="fa-solid fa-trash"></i></button
+                  ></span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="shadow-lg p-4 mt-2 rounded-3">
+              <h5 class="fw-bold text-center">Choose your meal type</h5>
+
+              <!-- selected meal type list -->
+              <div class="d-flex flex-wrap gap-2 justify-content-center">
+                @for(meal of mealTypeArray;track $index){
+                <span class="p-2 span rounded-3 fw-bold">{{ meal }}</span>
+                }
+              </div>
+
+
+              <div class="d-flex flex-wrap gap-2">
+                @for (meal of mealArray;track $index){
+                <div
+                  class="d-flex gap-1 justify-content-center align-items-center shadow p-3 rounded-3"
+                >
+                  <input
+                    (change)="addMealType($event)"
+                    [name]="meal"
+                    type="checkbox"
+                  />
+                  <label for="">{{ meal }}</label>
+                </div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-center">
+            <button (click)="addRecipe()" class="btn btn-success w-75">Add Recipe</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

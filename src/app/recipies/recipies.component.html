@@ -1,0 +1,100 @@
+<app-header></app-header>
+<div class="row">
+  <div class="col-lg-4">
+    <h3 class="fw-bold p-3">Filter</h3>
+    <button class="btn btn-light" (click)="getAllRecipe()">All</button>
+    <div class="d-flex flex-column gap-2 mt-2">
+      <div class="collapse1">
+        <button
+          class="btn btn-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseExample"
+          aria-expanded="false"
+          aria-controls="collapseExample"
+        >
+          Meal Type <i class="fa-solid fa-caret-down text-dark"></i>
+        </button>
+        <div class="collapse" id="collapseExample">
+          <div class="d-flex flex-wrap gap-2 my-3">
+            @if(allMealType.length>0){
+              @for(meal of allMealType;track $index){
+                <span style="cursor: pointer;" (click)="filterRecipe('mealType',meal)" class="card card-body text-center mt-2">{{meal}}</span>
+              }
+            } @else {
+              <span class="card card-body text-center mt-2">No Meal Type Available</span>
+            } 
+          </div>
+        </div>
+      </div>
+      <div class="collapse2">
+        <button
+          class="btn btn-light"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#collapseExample1"
+          aria-expanded="false"
+          aria-controls="collapseExample1"
+        >
+          Cusine Type <i class="fa-solid fa-caret-down text-dark"></i>
+        </button>
+        <div class="collapse " id="collapseExample1">
+          <div class="d-flex flex-wrap gap-2 my-3">
+            @if(allCusine.length>0){
+              @for(cusine of allCusine;track $index){
+                <span (click)="filterRecipe('cuisine',cusine)" class="card card-body text-center mt-2 ">{{cusine}}</span>
+              }
+            }
+            @else {
+              <span class="card text-center mt-2">No Cuisines Available</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8 pb-3">
+    <div class="d-flex justify-content-between">
+      <h3 class="fw-bold mt-3">All Recipies</h3>
+      <input
+        [(ngModel)]="searchKey"
+        type="search"
+        class="w-50 p-3 m-2 fw-bold"
+        placeholder="Search your recipe name here..."
+      />
+    </div>
+
+    <div class="card-section d-flex flex-wrap gap-3 justify-content-center">
+      @if(allRecipe.length>0){
+         @for(recipe of allRecipe | search : searchKey | paginate: { itemsPerPage: 4, currentPage: p };track $index){
+      <div class="card" style="width: 13rem">
+        <!-- <a  > -->
+        <img  
+          style="cursor: pointer;"
+          (click)="viewRecipe(recipe._id)"
+          src="{{ recipe.image }}"
+          class="card-img-top"
+          alt="..."
+        />
+        <!-- </a> -->
+        <div class="card-body">
+          <h5 class="card-title">{{ recipe.name }}</h5>
+          <p class="card-title">Cuisine Type : {{ recipe.cuisine }}</p>
+        </div>
+      </div>
+      } 
+    @if((allRecipe | search : searchKey).length==0){
+        <div class="text-danger fw-bold mt-3">Recipe not found</div>
+      }
+    }
+      @else {
+        <div class="text-danger fw-bold mt-3 text-center w-100 py-3">
+          Recipes not found
+        </div>
+      }
+    </div>
+    <div class="d-flex justify-content-center my-2">
+      <pagination-controls (pageChange)="p = $event"></pagination-controls>
+    </div>
+  </div>
+</div>

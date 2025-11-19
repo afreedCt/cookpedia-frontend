@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-success mx-5 rounded-5">
+  <a class="navbar-brand ms-5 fs-4 fw-bold text-white" href="#"
+    ><img
+      src="https://cdn-icons-png.flaticon.com/256/450/450166.png"
+      alt="chef pic"
+      width="50px"
+      height="50px"
+    />COOKPEDIA</a
+  >
+  <button
+    class="navbar-toggler"
+    type="button"
+    data-toggle="collapse"
+    data-target="#navbarNav"
+    aria-controls="navbarNav"
+    aria-expanded="false"
+    aria-label="Toggle navigation"
+  >
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div
+    class="collapse navbar-collapse d-flex justify-content-center"
+    id="navbarNavDropdown "
+  >
+    <ul class="navbar-nav gap-3">
+      <li class="nav-item active">
+        <a class="nav-link fw-bold fs-5" href="#">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold fs-5" href="/recipies">Recipies</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold fs-5" href="/about">About</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link fw-bold fs-5" href="/contact">Contact</a>
+      </li>
+    </ul>
+  </div>
+  <div class="dropdown me-5">
+    <button
+      class="btn btn-success dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      aria-expanded="false"
+    >
+      @if(isLogedIn){
+      <span class="fw-bold text-light me-3">{{ userName }}</span>
+      } @else {
+      <i class="fa-solid fa-user"></i>
+      }
+    </button>
+    <ul class="dropdown-menu">
+      @if(isLogedIn){ 
+        <li><a class="dropdown-item" href="/profile">Profile</a></li>
+        <li><a class="dropdown-item" href="/saved-collection">Recipe Collection</a></li>
+        <li (click)="handleLogout()"><a class="dropdown-item" href="#">Logout</a></li>
+      } @else {
+      <li><a class="dropdown-item" href="/profile">User</a></li>
+      <li><a class="dropdown-item" href="/login">Login</a></li>
+      }
+    </ul>
+  </div>
+</nav>

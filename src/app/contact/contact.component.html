@@ -1,0 +1,70 @@
+<app-header></app-header>
+<div
+  class="bg-success text-light rounded-3 my-4 d-flex justify-content-center align-items-center flex-column"
+  style="height: 400px"
+>
+  <h1>contact Us</h1>
+  <p class="text-center p-4">
+    Lorem ipsum dolor sit amet consectetur adipisicing elit. Magni a numquam
+    iure dolorum iusto recusandae necessitatibus, eligendi voluptatum? Facilis
+    qui excepturi eos dolorem in vel perspiciatis quae cupiditate libero
+    explicabo?
+  </p>
+</div>
+
+<div class="row shadow-lg p-4">
+  <div class="col-md-6 ">
+    <h1>Get In Touch</h1>
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Consectetur
+      quisquam rem pariatur quia tempore eveniet quo nisi inventore nobis vero
+      suscipit enim mollitia reiciendis quae laborum incidunt, adipisci
+      distinctio. Repudiandae!
+    </p>
+
+    <div class="d-flex flex-column gap-3">
+        <div class="d-flex gap-2">
+            <div class="d-flex justify-content-center align-items-center rounded-circle bg-success p-3">
+                <i class="fa-solid fa-location text-light fa-2xl bg-success "></i>
+            </div>
+            <div class="ms-2">
+                <h4 class="p-1">Address</h4>
+                <span>NYC 4567, po Berlin.</span>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <div class="d-flex justify-content-center align-items-center bg-success rounded-circle p-3">
+                <i class="fa-solid text-light fs-4 fa-phone fa-2xl "></i>
+            </div>
+            <div class="ms-2">
+                <h4 class="p-1">Phone Number</h4>
+                <span>1234567890</span>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <div class="d-flex justify-content-center align-items-center bg-success rounded-circle p-3">
+                <i class="fa-solid fa-envelope text-light fs-4 bg-success"></i>
+            </div>
+            <div class="ms-2">
+                <h4 class="p-1">Address</h4>
+                <span>NYC 4567, po Berlin.</span>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 d-flex justify-content-center rounded-5">
+    <div class="shadow-lg w-75">
+        <h1 class="text-center my-3 pt-4">Client Testimony</h1>
+        <form [formGroup]="testimonyForm" class="d-flex flex-column gap-2 p-3">
+            <input formControlName="name" type="text" class="p-2 mx-4 rounded-3" placeholder="Name">
+            <input formControlName="email" type="email" class="p-2 mx-4 rounded-3" placeholder="Email">
+            <textarea formControlName="message" type="text" rows="3" class="p-2 mx-4 rounded-3" placeholder="Message"></textarea>
+            <p class="text-center">By submiting you are agreeing the terms and condition of our website, we may use your details in our site</p>
+          </form>
+          <div class="d-flex justify-content-center py-3">
+            <button  (click)="addTestimony()"  type="submit" class="btn btn-success">Submit</button>
+          </div>
+    </div>
+  </div>
+</div>

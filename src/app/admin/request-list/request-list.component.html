@@ -1,0 +1,48 @@
+
+<div class="row w-100 mb-2">
+    <div class="col-md-2">
+        <app-sidebar></app-sidebar>
+    </div>
+    <div class="col-md-10 p-5 container">
+    <h1 class="fw-bold">All Testimony List</h1>
+    <table class="table ">
+      <thead>
+        <tr>
+          <th scope="col">SI.No</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Feedback</th>
+          <th scope="col">Action/status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if(allTestimonials.length>0){
+            @for(testimony of allTestimonials;track $index){
+                 <tr>
+          <th scope="row">{{$index+1}}</th>
+          <td>{{testimony.name}}</td>
+          <td>{{testimony.email}}</td>
+          <td>{{testimony.message}}</td>
+          <td class="d-flex gap-2 ">
+            @if(testimony.status=="pending"){
+                <button (click)="updateTestimonyStatus(testimony._id,'approved')" class="btn btn-success">Approve</button>
+                <button (click)="updateTestimonyStatus(testimony._id,'rejected')" class="btn btn-danger">reject</button>
+            }@else {
+              @if(testimony.status=="approved"){
+                <div class="text-success fw-bold">{{testimony.status}}</div>
+              }
+              @else {
+                <div class="text-danger fw-bold">{{testimony.status}}</div>
+              }
+            }
+          </td>
+        </tr>
+            }
+        }@else {
+            <tr ><h4 class="fw-bold text-center text-danger ">No Testimony Found</h4></tr>
+        }
+       
+      </tbody>
+    </table>
+  </div>
+</div>

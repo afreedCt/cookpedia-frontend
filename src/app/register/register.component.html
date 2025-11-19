@@ -1,0 +1,41 @@
+<div class="row p-5">
+  <div class="col-md-6 d-flex justify-content-center">
+    <div class="shadow-lg p-5 w-75 rounded-5">
+      <h1 class="text-center fw-bold">
+        <img
+          src="https://cdn-icons-png.flaticon.com/256/450/450166.png"
+          alt="chef pic"
+          width="60px"
+          height="60px"
+        />Cookpedia
+      </h1>
+      <form (ngSubmit)="handleRegister()" [formGroup]="registerForm" action="" class="d-flex flex-column gap-3 align-items-center mt-3">
+        <input formControlName="name" type="text" placeholder="Username" class="p-2 form-item rounded-3">
+        @if(registerForm.get('name')?.errors && registerForm.get('name')?.touched){
+          <span class="text-danger fw-bold">*Invalid Username</span>
+        }
+        <input formControlName="email" type="email" placeholder="E Mail" class="p-2 form-item rounded-3">
+        @if(registerForm.get('email')?.errors && registerForm.get('email')?.touched){
+          <span class="text-danger fw-bold">*Invalid Email</span>
+        }
+        <input formControlName="password" type="password" placeholder="password" class="p-2 form-item rounded-3">
+        @if(registerForm.get('password')?.errors && registerForm.get('password')?.touched){
+          <span class="text-danger fw-bold">*Invalid password</span>
+        }
+        <button type="submit" class="btn btn-success w-75">Submit</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-6 d-flex align-items-center">
+    <div>
+        <h1 class="fw-bold">Create new Account</h1>
+        <h3>What you will get ?</h3>
+        <ul>
+          <li class="fw-bold">Different Recipies</li>
+          <li class="fw-bold">Easy way to make resipe</li>
+          <li class="fw-bold">Save your favorite recipie</li>
+          <li class="fw-bold">Download your recipie</li>
+        </ul>
+    </div>
+  </div>
+</div>
